@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>DABY LEGO‑CHAIN METHOD — Master "GRAB"</title>
+  <style>
+    :root {
+      --neon-cyan: #00f5ff;
+      --neon-yellow: #ffe25f;
+      --neon-green: #4dff9b;
+      --neon-magenta: #ff2f92;
+      --neon-purple: #b026ff;
+      --neon-orange: #ff6b35;
+      --bg-dark: #02030b;
+      --border-glow: rgba(78, 228, 231, 0.6);
+      --text-light: #e0e0e0;
+      --text-med: #b0b0b0;
+    }
+    * {margin:0;padding:0;box-sizing:border-box;}
+    html,body {height:100%;width:100%;}
+    body {
+      background:var(--bg-dark);
+      background-image:radial-gradient(circle at 50% 50%,rgba(10,10,30,.8)0%,rgba(2,3,11,1)70%);
+      background-attachment:fixed;
+      color:var(--text-med);
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      display:flex;justify-content:center;align-items:center;
+      padding:1rem;
+      overflow:hidden;
+    }
+    .starfield {position:fixed;inset:0;z-index:0;pointer-events:none;}
+    .star {position:absolute;background:#fff;border-radius:50%;opacity:0;animation:twinkle linear infinite;}
+    @keyframes twinkle {0%{opacity:0;transform:scale(.5);}50%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(.5);}}
+    .star:nth-child(1){top:10%;left:20%;width:2px;height:2px;animation:twinkle 5s infinite;}
+    .star:nth-child(2){top:50%;left:70%;width:3px;height:3px;animation:twinkle 7s infinite 1s;}
+    .star:nth-child(3){top:80%;left:40%;width:2px;height:2px;animation:twinkle 6s infinite 2s;}
+    .star:nth-child(4){top:30%;left:90%;width:4px;height:4px;animation:twinkle 8s infinite .5s;}
+    .star:nth-child(5){top:60%;left:10%;width:2px;height:2px;animation:twinkle 4s infinite 3s;}
+    .star:nth-child(6){top:20%;left:50%;width:3px;height:3px;animation:twinkle 6.5s infinite 1.5s;}
+    .star:nth-child(7){top:90%;left:15%;width:2px;height:2px;animation:twinkle 5.5s infinite 2.5s;}
+    .star:nth-child(8){top:40%;left:80%;width:3px;height:3px;animation:twinkle 7.5s infinite;}
+    .star:nth-child(9){top:70%;left:30%;width:4px;height:4px;animation:twinkle 8s infinite 1s;}
+    .star:nth-child(10){top:5%;left:60%;width:2px;height:2px;animation:twinkle 4.5s infinite 3.5s;}
+    .star:nth-child(11){top:25%;left:5%;width:3px;height:3px;animation:twinkle 6s infinite 0.2s;}
+    .star:nth-child(12){top:75%;left:95%;width:2px;height:2px;animation:twinkle 5s infinite 1.8s;}
+    .star:nth-child(13){top:15%;left:85%;width:4px;height:4px;animation:twinkle 7s infinite 2.3s;}
+    .star:nth-child(14){top:65%;left:25%;width:3px;height:3px;animation:twinkle 8s infinite 0.7s;}
+    .star:nth-child(15){top:45%;left:55%;width:2px;height:2px;animation:twinkle 4s infinite 3.2s;}
+
+    .container {
+      background:linear-gradient(135deg,rgba(10,10,30,.95)0%,rgba(20,20,50,.95)100%);
+      border-radius:24px;
+      border:2px solid var(--border-glow);
+      box-shadow:0 0 50px rgba(0,245,255,.5), inset 0 0 30px rgba(0,245,255,.1);
+      position:relative;z-index:10;
+      width:100%;max-width:1400px;
+      height:90vh;
+      display:flex;flex-direction:column;
+      overflow:hidden;
+    }
+    .header-bar {
+      background:linear-gradient(90deg,var(--neon-cyan),var(--neon-magenta),var(--neon-yellow),var(--neon-green));
+      height:10px;
+    }
+    .header {
+      background:rgba(25,25,60,.8);
+      padding:25px;
+      text-align:center;
+      border-bottom:2px solid var(--border-glow);
+    }
+    .header h1 {
+      font-size:40px;font-weight:900;letter-spacing:4px;
+      background:linear-gradient(90deg,var(--neon-cyan),var(--neon-yellow),var(--neon-magenta));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      background-clip:text;
+      text-shadow:0 0 20px rgba(0,245,255,.8);
+      margin-bottom:8px;
+    }
+    .header p {
+      font-size:13px;color:var(--neon-cyan);letter-spacing:2px;opacity:.9;
+    }
+    .tabs-nav {
+      display:flex;flex-wrap:wrap;
+      background:rgba(25,25,60,.6);
+      border-bottom:2px solid var(--border-glow);
+      overflow-x:auto;overflow-y:hidden;
+      padding:8px;
+      gap:4px;
+    }
+    .tab-btn {
+      flex:0 0 auto;padding:12px 16px;
+      background:rgba(78,228,231,.1);color:var(--text-med);
+      border:1px solid rgba(78,228,231,.3);border-radius:8px;
+      cursor:pointer;font-size:13px;font-weight:600;
+      transition:all .3s ease;white-space:nowrap;
+    }
+    .tab-btn:hover {
+      background:rgba(78,228,231,.2);color:var(--neon-cyan);
+      transform:translateY(-2px);box-shadow:0 0 15px rgba(0,245,255,.4);
+    }
+    .tab-btn.active {
+      background:rgba(0,245,255,.25);color:var(--neon-cyan);
+      border-color:var(--neon-cyan);
+      box-shadow:0 0 25px rgba(0,245,255,.6);
+      transform:translateY(-2px);
+    }
+    .content {
+      flex:1;overflow-y:auto;padding:32px 36px;
+      background:radial-gradient(circle at 0 0, rgba(0,245,255,.08), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(255,47,146,.12), transparent 55%),
+                  rgba(10,10,30,.85);
+    }
+    .content::-webkit-scrollbar {width:12px;}
+    .content::-webkit-scrollbar-track {background:rgba(25,25,60,.4);border-radius:10px;}
+    .content::-webkit-scrollbar-thumb {background:var(--neon-cyan);border-radius:10px;border:2px solid rgba(25,25,60,.4);}
+    .content::-webkit-scrollbar-thumb:hover {background:var(--neon-yellow);}
+
+    .module {
+      max-width: 980px;
+      margin: 0 auto 28px auto;
+      padding: 26px 28px 30px;
+      background: linear-gradient(145deg, rgba(9,9,35,.96), rgba(18,18,60,.96));
+      border-radius: 18px;
+      border: 1.5px solid rgba(0,245,255,.45);
+      box-shadow:
+        0 0 25px rgba(0,245,255,.25),
+        0 30px 60px rgba(0,0,0,.6);
+      animation:slideIn .5s ease-out;
+    }
+    @keyframes slideIn {
+      from {opacity:0;transform:translateY(20px);}
+      to {opacity:1;transform:translateY(0);}
+    }
+    .module h2 {
+      font-size:26px;font-weight:800;color:var(--neon-cyan);
+      margin-bottom:6px;letter-spacing:1px;
+    }
+    .module-context {
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--neon-yellow);
+      font-style: italic;
+    }
+    .module-body {
+      display: grid;
+      grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+      gap: 22px 28px;
+      align-items: flex-start;
+    }
+    @media (max-width: 900px) {
+      .module-body {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+    .module-section {
+      padding: 14px 16px 18px;
+      margin-bottom: 6px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 0 0, rgba(0,245,255,.16), transparent 55%),
+                  rgba(15,15,50,.9);
+      border: 1px solid rgba(0,245,255,.25);
+    }
+    .module h3 {
+      font-size:20px;font-weight:700;color:var(--neon-yellow);
+      margin:0 0 10px;
+      padding-bottom:0;border-bottom:none; /* Removed old dashed line */
+      display:flex;align-items:center;gap:8px;
+    }
+    .module h3::before {
+      content: '⚡'; /* Icon for section headings */
+      font-size: 1.2em;
+      line-height: 1;
+    }
+    .module p {
+      font-size:15px;line-height:1.7;margin-bottom:10px;color:var(--text-light);
+    }
+    .example {
+      background:rgba(5,5,25,.9);border-left:3px solid var(--neon-cyan);
+      padding:10px 12px;margin:10px 0 8px;border-radius:10px;
+      box-shadow:0 4px 14px rgba(0,0,0,.6);
+    }
+    .example .en {
+      font-size:14px;color:var(--neon-cyan);font-weight:600;margin-bottom:4px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+    .example .pt {
+      font-size:13px;color:var(--text-med);font-style:italic;margin-top:4px;opacity:.85;
+    }
+    .speak-btn {
+      background:rgba(255,107,53,.3);border:1px solid var(--neon-orange);
+      color:var(--neon-orange);padding:4px 10px;border-radius:6px;
+      cursor:pointer;font-size:12px;font-weight:600;
+      transition:all .3s;margin-left:10px;
+    }
+    .speak-btn:hover {
+      background:rgba(255,107,53,.6);box-shadow:0 0 15px rgba(255,107,53,.5);
+      transform:scale(1.1);
+    }
+
+    .section-divider {
+      display: flex; align-items: center; justify-content: center;
+      margin: 30px 0 20px;
+      color: var(--neon-yellow); font-size: 18px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .section-divider::before, .section-divider::after {
+      content: ''; flex-grow: 1; height: 2px;
+      background: linear-gradient(to right, transparent, var(--neon-magenta), transparent);
+      margin: 0 15px;
+    }
+    .section-divider.practice::before, .section-divider.practice::after {
+      background: linear-gradient(to right, transparent, var(--neon-green), transparent);
+    }
+
+    .drop-zone {
+      background:rgba(78,228,231,.1);border:3px dashed var(--neon-cyan);
+      border-radius:12px;padding:20px;margin:20px 0;
+      min-height:60px;display:flex;flex-wrap:wrap;
+      gap:10px;align-content:flex-start;
+      transition:all .3s;
+    }
+    .drop-zone:hover {
+      background:rgba(78,228,231,.15);box-shadow:0 0 20px rgba(0,245,255,.3);
+    }
+    .words-container {
+      display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;
+      padding:15px;background:rgba(35,35,80,.5);border-radius:10px;
+    }
+    .word {
+      background:linear-gradient(135deg,var(--neon-purple),var(--neon-magenta));
+      color:#fff;padding:10px 16px;border-radius:20px;
+      cursor:grab;font-weight:600;font-size:14px;
+      transition:all .3s;box-shadow:0 0 10px rgba(176,26,255,.4);
+    }
+    .word:hover {
+      transform:scale(1.1) translateY(-3px);box-shadow:0 0 20px rgba(176,26,255,.7);
+    }
+    .word.placed {
+      background:linear-gradient(135deg,var(--neon-green),#2dcc71);
+      box-shadow:0 0 15px rgba(77,255,155,.6);
+    }
+    .buttons {
+      display:flex;gap:15px;margin:25px 0;
+    }
+    .btn {
+      flex:1;padding:14px 20px;
+      background:linear-gradient(135deg,var(--neon-cyan),var(--neon-green));
+      color:#000;border:none;border-radius:10px;
+      font-size:15px;font-weight:700;cursor:pointer;
+      transition:all .3s;text-transform:uppercase;letter-spacing:1px;
+    }
+    .btn:hover {
+      transform:translateY(-3px);box-shadow:0 0 25px rgba(0,245,255,.6);
+    }
+    .btn:active {
+      transform:translateY(-1px);
+    }
+    .feedback {
+      margin-top:20px;padding:15px;border-radius:10px;
+      font-size:16px;font-weight:700;text-align:center;
+    }
+    .feedback.correct {
+      background:rgba(77,255,155,.2);color:var(--neon-green);
+      border:2px solid var(--neon-green);
+    }
+    .feedback.incorrect {
+      background:rgba(255,107,53,.2);color:var(--neon-orange);
+      border:2px solid var(--neon-orange);
+    }
+
+    .matching-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:25px 0;
+    }
+    .match-col {
+      display:flex;flex-direction:column;gap:12px;
+      padding: 15px;
+      background: linear-gradient(135deg, rgba(0,245,255,.08), rgba(14,14,50,.9));
+      border: 1px solid rgba(0,245,255,.3);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.7);
+    }
+    .match-col-label {
+      font-size:14px;font-weight:700;color:var(--neon-yellow);
+      text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;
+      text-align: center;
+    }
+    .match-item {
+      background:rgba(78,228,231,.12);border:2px solid rgba(78,228,231,.4);
+      color:var(--text-light);padding:12px 15px;border-radius:10px;
+      cursor:pointer;font-size:14px;font-weight:600;
+      transition:all .3s;
+      text-align: left; /* Align text left for better readability */
+    }
+    .match-item:hover {
+      background:rgba(78,228,231,.2);border-color:var(--neon-cyan);
+      transform:translateX(5px);box-shadow:0 0 15px rgba(0,245,255,.3);
+    }
+    .match-item.selected {
+      background:rgba(176,26,255,.3);border-color:var(--neon-purple);
+      box-shadow:0 0 20px rgba(176,26,255,.5);
+    }
+    .match-item.correct {
+      background:rgba(77,255,155,.3);border-color:var(--neon-green);
+      color:var(--neon-green);box-shadow:0 0 20px rgba(77,255,155,.5);
+      cursor:default;
+    }
+    .match-item.wrong {
+      animation:shake .4s;
+    }
+    @keyframes shake {
+      0%,100%{transform:translateX(0);}
+      25%{transform:translateX(-10px);}
+      75%{transform:translateX(10px);}
+    }
+    .match-feedback {
+      text-align:center;font-size:18px;font-weight:700;
+      color:var(--neon-yellow);margin-top:20px;padding:15px;
+      background:rgba(255,226,95,.1);border:2px solid var(--neon-yellow);
+      border-radius:10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield" id="starfield"></div>
+
+  <div class="container">
+    <div class="header-bar"></div>
+    <div class="header">
+      <h1>🎯 DABY LEGO‑CHAIN</h1>
+      <p>MASTER THE VERB "GRAB" — 20+ MEANINGS</p>
+    </div>
+
+    <div class="tabs-nav" id="tabs"></div>
+    <div class="content" id="content"></div>
+  </div>
+
+  <script>
+    // Generate starfield
+    const sf = document.getElementById('starfield');
+    for(let i=0;i<20;i++){
+      const star = document.createElement('div');
+      star.className = 'star';
+      sf.appendChild(star);
+    }
+
+    // DATA: All 20 "GRAB" meanings
+    const data = {
+      transport: {
+        title: "🚕 Grab a Taxi",
+        pt: "Pegar um táxi — chamar um táxi rapidamente.",
+        sections: [
+          {
+            h: "What does 'Grab a Taxi' mean?",
+            t: "To 'grab a taxi' means to quickly get into a taxi or call one. It's used when you need transportation fast.",
+            ex: [
+              ["I grabbed a taxi to the airport.", "Peguei um táxi para o aeroporto."],
+              ["Let's grab a taxi, we're late.", "Vamos pegar um táxi, estamos atrasados."],
+              ["She grabbed a taxi in the rain.", "Ela pegou um táxi na chuva."]
+            ]
+          },
+          {
+            h: "Why use 'Grab a Taxi'?",
+            t: "It emphasizes speed and urgency. 'Grab' suggests quick action when you need to get somewhere.",
+            ex: [
+              ["I'll grab a taxi and meet you there.", "Vou pegar um táxi e te encontro lá."],
+              ["Can you grab a taxi for us?", "Você pode pegar um táxi para nós?"],
+              ["We grabbed a taxi outside the hotel.", "Pegamos um táxi fora do hotel."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🚕",sentence:"I grabbed a taxi to the airport",words:["I","grabbed","a","taxi","to","the","airport"]},
+          {emoji:"⏰",sentence:"Let's grab a taxi, we're late",words:["Let's","grab","a","taxi","we're","late"]},
+          {emoji:"🌧️",sentence:"She grabbed a taxi in the rain",words:["She","grabbed","a","taxi","in","the","rain"]},
+          {emoji:"🏨",sentence:"We grabbed a taxi outside the hotel",words:["We","grabbed","a","taxi","outside","the","hotel"]},
+          {emoji:"🛣️",sentence:"I'll grab a taxi and meet you there",words:["I'll","grab","a","taxi","and","meet","you","there"]},
+          {emoji:"👥",sentence:"Can you grab a taxi for us",words:["Can","you","grab","a","taxi","for","us"]}
+        ]
+      },
+      food: {
+        title: "🍔 Grab a Bite",
+        pt: "Comer algo rapidinho — lanchar, fazer um lanche rápido.",
+        sections: [
+          {
+            h: "What does 'Grab a Bite' mean?",
+            t: "To 'grab a bite' means to eat something quickly, usually informal. Perfect for busy people.",
+            ex: [
+              ["Let's grab a bite before the movie.", "Vamos comer algo antes do filme."],
+              ["I grabbed a bite at lunch.", "Comi algo rápido no almoço."],
+              ["She grabbed a bite between meetings.", "Ela comeu algo rápido entre reuniões."]
+            ]
+          },
+          {
+            h: "Why use 'Grab a Bite'?",
+            t: "It's casual and friendly. 'Grab' emphasizes the quick, informal nature of eating.",
+            ex: [
+              ["Let's grab a bite, I'm starving.", "Vamos comer algo, estou morrendo de fome."],
+              ["He grabbed a bite at the food court.", "Ele comeu algo na praça de alimentação."],
+              ["They grabbed a bite together.", "Eles comeram algo juntos."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🍔",sentence:"Let's grab a bite before the movie",words:["Let's","grab","a","bite","before","the","movie"]},
+          {emoji:"🍽️",sentence:"I grabbed a bite at lunch",words:["I","grabbed","a","bite","at","lunch"]},
+          {emoji:"⏱️",sentence:"She grabbed a bite between meetings",words:["She","grabbed","a","bite","between","meetings"]},
+          {emoji:"😋",sentence:"Let's grab a bite, I'm starving",words:["Let's","grab","a","bite","I'm","starving"]},
+          {emoji:"🏪",sentence:"He grabbed a bite at the food court",words:["He","grabbed","a","bite","at","the","food","court"]},
+          {emoji:"👫",sentence:"They grabbed a bite together",words:["They","grabbed","a","bite","together"]}
+        ]
+      },
+      drink: {
+        title: "🍷 Grab a Drink",
+        pt: "Tomar algo — beber café, cerveja, suco, etc.",
+        sections: [
+          {
+            h: "What does 'Grab a Drink' mean?",
+            t: "To 'grab a drink' means to have a beverage (coffee, beer, juice, etc.). Often social.",
+            ex: [
+              ["Do you want to grab a drink after work?", "Você quer tomar algo depois do trabalho?"],
+              ["Let's grab a drink at the café.", "Vamos tomar algo no café."],
+              ["I grabbed a drink from the fridge.", "Peguei uma bebida da geladeira."]
+            ]
+          },
+          {
+            h: "Why use 'Grab a Drink'?",
+            t: "It's friendly and casual. Perfect for social situations and quick refreshment.",
+            ex: [
+              ["Grab a drink, you look thirsty.", "Tome algo, você parece com sede."],
+              ["We grabbed drinks at the bar.", "Tomamos algo no bar."],
+              ["She grabbed a drink before the presentation.", "Ela tomou algo antes da apresentação."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🍷",sentence:"Do you want to grab a drink after work",words:["Do","you","want","to","grab","a","drink","after","work"]},
+          {emoji:"☕",sentence:"Let's grab a drink at the café",words:["Let's","grab","a","drink","at","the","café"]},
+          {emoji:"🧊",sentence:"I grabbed a drink from the fridge",words:["I","grabbed","a","drink","from","the","fridge"]},
+          {emoji:"🍺",sentence:"We grabbed drinks at the bar",words:["We","grabbed","drinks","at","the","bar"]},
+          {emoji:"🥤",sentence:"Grab a drink, you look thirsty.",words:["Grab","a","drink","you","look","thirsty"]},
+          {emoji:"🎤",sentence:"She grabbed a drink before the presentation",words:["She","grabbed","a","drink","before","the","presentation"]}
+        ]
+      },
+      time: {
+        title: "⏱️ Grab Time",
+        pt: "Pegar um minutinho — arranjar tempo para algo ou alguém.",
+        sections: [
+          {
+            h: "What does 'Grab Time' mean?",
+            t: "To 'grab time' or 'grab a minute' means to take a moment to talk or do something, usually quickly.",
+            ex: [
+              ["Can I grab you for a minute?", "Posso te pegar por um minuto?"],
+              ["Let's grab 5 minutes after the meeting.", "Vamos pegar 5 minutos após a reunião."],
+              ["I grabbed a moment to reply to your email.", "Peguei um momento para responder seu email."]
+            ]
+          },
+          {
+            h: "Why use 'Grab Time'?",
+            t: "It emphasizes brevity and urgency. Common in busy work environments where time is precious.",
+            ex: [
+              ["Can you grab a few minutes?", "Você pode pegar alguns minutos?"],
+              ["I'll grab time to call you back.", "Vou pegar tempo para te ligar de volta."],
+              ["Let's grab a quick moment to discuss.", "Vamos pegar um momento rápido para discutir."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"⏰",sentence:"Can I grab you for a minute",words:["Can","I","grab","you","for","a","minute"]},
+          {emoji:"⏱️",sentence:"Let's grab 5 minutes after the meeting",words:["Let's","grab","5","minutes","after","the","meeting"]},
+          {emoji:"📧",sentence:"I grabbed a moment to reply to your email",words:["I","grabbed","a","moment","to","reply","to","your","email"]},
+          {emoji:"📞",sentence:"I'll grab time to call you back",words:["I'll","grab","time","to","call","you","back"]},
+          {emoji:"💬",sentence:"Let's grab a quick moment to discuss",words:["Let's","grab","a","quick","moment","to","discuss"]},
+          {emoji:"🗓️",sentence:"Can you grab a few minutes",words:["Can","you","grab","a","few","minutes"]}
+        ]
+      },
+      hand: {
+        title: "🤝 Grab Hand",
+        pt: "Segurar a mão de alguém — pegar a mão de alguém rapidamente.",
+        sections: [
+          {
+            h: "What does 'Grab Someone's Hand' mean?",
+            t: "To 'grab someone's hand' means to hold someone’s hand quickly or suddenly, often for support or to pull them.",
+            ex: [
+              ["He grabbed my hand before crossing the road.", "Ele segurou minha mão antes de atravessar a rua."],
+              ["She grabbed her child's hand to keep them safe.", "Ela segurou a mão do filho para mantê-lo seguro."],
+              ["I grabbed his hand to help him up.", "Segurei a mão dele para ajudá-lo a se levantar."]
+            ]
+          },
+          {
+            h: "Why use 'Grab Someone's Hand'?",
+            t: "It implies a quick, decisive action, often in a moment of need or urgency. It's more active than simply 'holding' a hand.",
+            ex: [
+              ["Grab my hand!", "Segure minha mão!"],
+              ["She grabbed his hand and pulled him forward.", "Ela segurou a mão dele e o puxou para frente."],
+              ["He quickly grabbed her hand to comfort her.", "Ele rapidamente segurou a mão dela para confortá-la."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🤝",sentence:"He grabbed my hand before crossing the road",words:["He","grabbed","my","hand","before","crossing","the","road"]},
+          {emoji:"👶",sentence:"She grabbed her child's hand to keep them safe",words:["She","grabbed","her","child's","hand","to","keep","them","safe"]},
+          {emoji:"⬆️",sentence:"I grabbed his hand to help him up",words:["I","grabbed","his","hand","to","help","him","up"]},
+          {emoji:"🚨",sentence:"Grab my hand",words:["Grab","my","hand"]},
+          {emoji:"➡️",sentence:"She grabbed his hand and pulled him forward",words:["She","grabbed","his","hand","and","pulled","him","forward"]},
+          {emoji:"🫂",sentence:"He quickly grabbed her hand to comfort her",words:["He","quickly","grabbed","her","hand","to","comfort","her"]}
+        ]
+      },
+      shelf: {
+        title: "🛒 Grab Off Shelf",
+        pt: "Pegar algo da prateleira — tirar um produto casualmente.",
+        sections: [
+          {
+            h: "What does 'Grab Something Off the Shelf' mean?",
+            t: "To 'grab something off the shelf' means to take a product casually while shopping, often without much thought.",
+            ex: [
+              ["I grabbed a loaf of bread off the shelf.", "Peguei um pão da prateleira."],
+              ["She grabbed a book off the shelf to read.", "Ela pegou um livro da prateleira para ler."],
+              ["He grabbed a soda off the shelf.", "Ele pegou um refrigerante da prateleira."]
+            ]
+          },
+          {
+            h: "Why use 'Grab Something Off the Shelf'?",
+            t: "It implies a quick, effortless action, typical of routine shopping. It's informal and common.",
+            ex: [
+              ["Just grab what you need off the shelf.", "Apenas pegue o que você precisa da prateleira."],
+              ["We grabbed some snacks off the shelf.", "Pegamos alguns lanches da prateleira."],
+              ["Can you grab that box off the top shelf?", "Você pode pegar aquela caixa da prateleira de cima?"]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🍞",sentence:"I grabbed a loaf of bread off the shelf",words:["I","grabbed","a","loaf","of","bread","off","the","shelf"]},
+          {emoji:"📚",sentence:"She grabbed a book off the shelf to read",words:["She","grabbed","a","book","off","the","shelf","to","read"]},
+          {emoji:"🥤",sentence:"He grabbed a soda off the shelf",words:["He","grabbed","a","soda","off","the","shelf"]},
+          {emoji:"🛒",sentence:"Just grab what you need off the shelf",words:["Just","grab","what","you","need","off","the","shelf"]},
+          {emoji:"🍪",sentence:"We grabbed some snacks off the shelf",words:["We","grabbed","some","snacks","off","the","shelf"]},
+          {emoji:"📦",sentence:"Can you grab that box off the top shelf",words:["Can","you","grab","that","box","off","the","top","shelf"]}
+        ]
+      },
+      control: {
+        title: "🕹️ Grab Control",
+        pt: "Assumir o controle — tomar o controle de uma situação.",
+        sections: [
+          {
+            h: "What does 'Grab Control' mean?",
+            t: "To 'grab control' means to take charge of a situation, often quickly or decisively. It's a figurative use.",
+            ex: [
+              ["He grabbed control of the meeting.", "Ele assumiu o controle da reunião."],
+              ["She grabbed control of the project.", "Ela assumiu o controle do projeto."],
+              ["The new manager grabbed control of the team.", "O novo gerente assumiu o controle da equipe."]
+            ]
+          },
+          {
+            h: "Why use 'Grab Control'?",
+            t: "It implies a strong, assertive action. 'Grab' conveys decisiveness and leadership, especially in challenging situations.",
+            ex: [
+              ["Someone needs to grab control of this chaos.", "Alguém precisa assumir o controle deste caos."],
+              ["He grabbed control of the company's finances.", "Ele assumiu o controle das finanças da empresa."],
+              ["She grabbed control of the narrative.", "Ela assumiu o controle da narrativa."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🕹️",sentence:"He grabbed control of the meeting",words:["He","grabbed","control","of","the","meeting"]},
+          {emoji:"📊",sentence:"She grabbed control of the project",words:["She","grabbed","control","of","the","project"]},
+          {emoji:"👥",sentence:"The new manager grabbed control of the team",words:["The","new","manager","grabbed","control","of","the","team"]},
+          {emoji:" chaos",sentence:"Someone needs to grab control of this chaos",words:["Someone","needs","to","grab","control","of","this","chaos"]},
+          {emoji:"💰",sentence:"He grabbed control of the company's finances",words:["He","grabbed","control","of","the","company's","finances"]},
+          {emoji:"🗣️",sentence:"She grabbed control of the narrative",words:["She","grabbed","control","of","the","narrative"]}
+        ]
+      },
+      power: {
+        title: "👑 Grab Power",
+        pt: "Tomar poder — assumir o poder agressivamente ou de repente.",
+        sections: [
+          {
+            h: "What does 'Grab Power' mean?",
+            t: "To 'grab power' means to take control or authority, often aggressively, suddenly, or without official permission.",
+            ex: [
+              ["Leaders sometimes grab power in crises.", "Líderes às vezes tomam o poder em crises."],
+              ["He tried to grab power after the coup.", "Ele tentou tomar o poder após o golpe."],
+              ["The faction attempted to grab power.", "A facção tentou tomar o poder."]
+            ]
+          },
+          {
+            h: "Why use 'Grab Power'?",
+            t: "It conveys a forceful, often illegitimate, acquisition of authority. 'Grab' highlights the sudden and aggressive nature.",
+            ex: [
+              ["The general grabbed power after the revolution.", "O general tomou o poder após a revolução."],
+              ["They accused him of trying to grab power.", "Eles o acusaram de tentar tomar o poder."],
+              ["The new party quickly grabbed power.", "O novo partido rapidamente tomou o poder."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"👑",sentence:"Leaders sometimes grab power in crises",words:["Leaders","sometimes","grab","power","in","crises"]},
+          {emoji:"💥",sentence:"He tried to grab power after the coup",words:["He","tried","to","grab","power","after","the","coup"]},
+          {emoji:"⚔️",sentence:"The faction attempted to grab power",words:["The","faction","attempted","to","grab","power"]},
+          {emoji:"🎖️",sentence:"The general grabbed power after the revolution",words:["The","general","grabbed","power","after","the","revolution"]},
+          {emoji:"⚖️",sentence:"They accused him of trying to grab power",words:["They","accused","him","of","trying","to","grab","power"]},
+          {emoji:"🗳️",sentence:"The new party quickly grabbed power",words:["The","new","party","quickly","grabbed","power"]}
+        ]
+      },
+      mic: {
+        title: "🎤 Grab the Mic",
+        pt: "Pegar o microfone — tomar o microfone para falar.",
+        sections: [
+          {
+            h: "What does 'Grab the Mic' mean?",
+            t: "To 'grab the mic' means to take the microphone and start talking, often spontaneously or to make a point.",
+            ex: [
+              ["She grabbed the mic and introduced the band.", "Ela pegou o microfone e apresentou a banda."],
+              ["He grabbed the mic to make an announcement.", "Ele pegou o microfone para fazer um anúncio."],
+              ["Someone grabbed the mic and started singing.", "Alguém pegou o microfone e começou a cantar."]
+            ]
+          },
+          {
+            h: "Why use 'Grab the Mic'?",
+            t: "It implies a confident, often sudden, act of speaking publicly. 'Grab' highlights the initiative.",
+            ex: [
+              ["Don't be shy, grab the mic!", "Não seja tímido, pegue o microfone!"],
+              ["The speaker grabbed the mic and captivated the audience.", "O orador pegou o microfone e cativou a plateia."],
+              ["She grabbed the mic to thank everyone.", "Ela pegou o microfone para agradecer a todos."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🎤",sentence:"She grabbed the mic and introduced the band",words:["She","grabbed","the","mic","and","introduced","the","band"]},
+          {emoji:"📢",sentence:"He grabbed the mic to make an announcement",words:["He","grabbed","the","mic","to","make","an","announcement"]},
+          {emoji:"🎶",sentence:"Someone grabbed the mic and started singing",words:["Someone","grabbed","the","mic","and","started","singing"]},
+          {emoji:"🗣️",sentence:"Don't be shy, grab the mic",words:["Don't","be","shy","grab","the","mic"]},
+          {emoji:"🤩",sentence:"The speaker grabbed the mic and captivated the audience",words:["The","speaker","grabbed","the","mic","and","captivated","the","audience"]},
+          {emoji:"🙏",sentence:"She grabbed the mic to thank everyone",words:["She","grabbed","the","mic","to","thank","everyone"]}
+        ]
+      },
+      wheel: {
+        title: "🚗 Grab the Wheel",
+        pt: "Assumir o volante — tomar o controle de um veículo.",
+        sections: [
+          {
+            h: "What does 'Grab the Wheel' mean?",
+            t: "To 'grab the wheel' means to take control of a vehicle's steering wheel, often in an emergency or to take over driving.",
+            ex: [
+              ["Grab the wheel before we crash!", "Assuma o volante antes que a gente bata!"],
+              ["He grabbed the wheel when the driver fell asleep.", "Ele assumiu o volante quando o motorista adormeceu."],
+              ["She grabbed the wheel to avoid an accident.", "Ela assumiu o volante para evitar um acidente."]
+            ]
+          },
+          {
+            h: "Why use 'Grab the Wheel'?",
+            t: "It conveys urgency and decisive action in a critical situation. 'Grab' highlights the immediate need for control.",
+            ex: [
+              ["Someone needs to grab the wheel!", "Alguém precisa assumir o volante!"],
+              ["He grabbed the wheel and steered us to safety.", "Ele assumiu o volante e nos levou para a segurança."],
+              ["She grabbed the wheel from the drunk driver.", "Ela pegou o volante do motorista bêbado."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🚗",sentence:"Grab the wheel before we crash",words:["Grab","the","wheel","before","we","crash"]},
+          {emoji:"😴",sentence:"He grabbed the wheel when the driver fell asleep",words:["He","grabbed","the","wheel","when","the","driver","fell","asleep"]},
+          {emoji:"💥",sentence:"She grabbed the wheel to avoid an accident",words:["She","grabbed","the","wheel","to","avoid","an","accident"]},
+          {emoji:"🚨",sentence:"Someone needs to grab the wheel",words:["Someone","needs","to","grab","the","wheel"]},
+          {emoji:"🛣️",sentence:"He grabbed the wheel and steered us to safety",words:["He","grabbed","the","wheel","and","steered","us","to","safety"]},
+          {emoji:"🚫",sentence:"She grabbed the wheel from the drunk driver",words:["She","grabbed","the","wheel","from","the","drunk","driver"]}
+        ]
+      },
+      wear: {
+        title: "👕 Grab to Wear",
+        pt: "Pegar algo para vestir — escolher uma roupa rapidamente.",
+        sections: [
+          {
+            h: "What does 'Grab Something to Wear' mean?",
+            t: "To 'grab something to wear' means to quickly pick out clothing, often without much thought or when in a hurry.",
+            ex: [
+              ["I just grabbed a sweater and left.", "Apenas peguei um suéter e saí."],
+              ["She grabbed a dress for the party.", "Ela pegou um vestido para a festa."],
+              ["He grabbed a clean shirt from the closet.", "Ele pegou uma camisa limpa do armário."]
+            ]
+          },
+          {
+            h: "Why use 'Grab Something to Wear'?",
+            t: "It implies a quick, effortless choice of clothing. 'Grab' highlights the speed and informality.",
+            ex: [
+              ["Just grab something comfortable to wear.", "Apenas pegue algo confortável para vestir."],
+              ["We grabbed our jackets before going out.", "Pegamos nossas jaquetas antes de sair."],
+              ["Can you grab me a towel to wear?", "Você pode pegar uma toalha para eu vestir?"]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"👕",sentence:"I just grabbed a sweater and left",words:["I","just","grabbed","a","sweater","and","left"]},
+          {emoji:"👗",sentence:"She grabbed a dress for the party",words:["She","grabbed","a","dress","for","the","party"]},
+          {emoji:"👔",sentence:"He grabbed a clean shirt from the closet",words:["He","grabbed","a","clean","shirt","from","the","closet"]},
+          {emoji:"👖",sentence:"Just grab something comfortable to wear",words:["Just","grab","something","comfortable","to","wear"]},
+          {emoji:"🧥",sentence:"We grabbed our jackets before going out",words:["We","grabbed","our","jackets","before","going","out"]},
+          {emoji:"🧖‍♀️",sentence:"Can you grab me a towel to wear",words:["Can","you","grab","me","a","towel","to","wear"]}
+        ]
+      },
+      chance: {
+        title: "🍀 Grab a Chance",
+        pt: "Agarrar uma oportunidade — aproveitar uma chance.",
+        sections: [
+          {
+            h: "What does 'Grab the Chance' mean?",
+            t: "To 'grab the chance' or 'grab an opportunity' means to seize an opportunity before it's gone. It implies quick action.",
+            ex: [
+              ["You should grab the chance to study abroad.", "Você deveria agarrar a chance de estudar no exterior."],
+              ["She grabbed the opportunity to get promoted.", "Ela agarrou a oportunidade de ser promovida."],
+              ["I grabbed the chance to speak at the conference.", "Agarrei a chance de falar na conferência."]
+            ]
+          },
+          {
+            h: "Why use 'Grab the Chance'?",
+            t: "It emphasizes urgency and decisiveness. Opportunities are often fleeting, so 'grab' highlights the need to act fast.",
+            ex: [
+              ["Don't miss this, grab the chance!", "Não perca isso, agarre a chance!"],
+              ["He grabbed the job offer immediately.", "Ele aceitou a oferta de emprego imediatamente."],
+              ["We grabbed the opportunity while we could.", "Aproveitamos a oportunidade enquanto pudemos."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🍀",sentence:"You should grab the chance to study abroad",words:["You","should","grab","the","chance","to","study","abroad"]},
+          {emoji:"🚀",sentence:"She grabbed the opportunity to get promoted",words:["She","grabbed","the","opportunity","to","get","promoted"]},
+          {emoji:"🗣️",sentence:"I grabbed the chance to speak at the conference",words:["I","grabbed","the","chance","to","speak","at","the","conference"]},
+          {emoji:"🎯",sentence:"Don't miss this, grab the chance",words:["Don't","miss","this","grab","the","chance"]},
+          {emoji:"💼",sentence:"He grabbed the job offer immediately",words:["He","grabbed","the","job","offer","immediately"]},
+          {emoji:"📈",sentence:"We grabbed the opportunity while we could",words:["We","grabbed","the","opportunity","while","we","could"]}
+        ]
+      },
+      spotlight: {
+        title: "🌟 Grab the Spotlight",
+        pt: "Chamar a atenção — ser o centro das atenções.",
+        sections: [
+          {
+            h: "What does 'Grab the Spotlight' mean?",
+            t: "To 'grab the spotlight' means to get attention or be the center of attention, often deliberately.",
+            ex: [
+              ["He always grabs the spotlight at parties.", "Ele sempre chama a atenção nas festas."],
+              ["She grabbed the spotlight with her amazing performance.", "Ela chamou a atenção com sua performance incrível."],
+              ["The new product grabbed the spotlight at the expo.", "O novo produto chamou a atenção na feira."]
+            ]
+          },
+          {
+            h: "Why use 'Grab the Spotlight'?",
+            t: "It implies a strong, often intentional, act of drawing attention. 'Grab' highlights the active effort.",
+            ex: [
+              ["Don't let him grab the spotlight!", "Não o deixe chamar a atenção!"],
+              ["She grabbed the spotlight with her innovative ideas.", "Ela chamou a atenção com suas ideias inovadoras."],
+              ["The team grabbed the spotlight with their victory.", "A equipe chamou a atenção com sua vitória."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🌟",sentence:"He always grabs the spotlight at parties",words:["He","always","grabs","the","spotlight","at","parties"]},
+          {emoji:"💃",sentence:"She grabbed the spotlight with her amazing performance",words:["She","grabbed","the","spotlight","with","her","amazing","performance"]},
+          {emoji:"💡",sentence:"The new product grabbed the spotlight at the expo",words:["The","new","product","grabbed","the","spotlight","at","the","expo"]},
+          {emoji:"🚫",sentence:"Don't let him grab the spotlight",words:["Don't","let","him","grab","the","spotlight"]},
+          {emoji:"🧠",sentence:"She grabbed the spotlight with her innovative ideas",words:["She","grabbed","the","spotlight","with","her","innovative","ideas"]},
+          {emoji:"🏆",sentence:"The team grabbed the spotlight with their victory",words:["The","team","grabbed","the","spotlight","with","their","victory"]}
+        ]
+      },
+      phone: {
+        title: "📞 Grab the Phone",
+        pt: "Atender o telefone — pegar o telefone rapidamente.",
+        sections: [
+          {
+            h: "What does 'Grab the Phone' mean?",
+            t: "To 'grab the phone' means to answer the phone quickly, often because it's ringing or you need to make a call.",
+            ex: [
+              ["Can you grab the phone? I'm busy.", "Você pode atender o telefone? Estou ocupado."],
+              ["He grabbed the phone as it rang.", "Ele pegou o telefone assim que tocou."],
+              ["She grabbed her phone to check messages.", "Ela pegou o telefone para verificar as mensagens."]
+            ]
+          },
+          {
+            h: "Why use 'Grab the Phone'?",
+            t: "It implies a quick, immediate action. 'Grab' highlights the speed of answering or picking up the phone.",
+            ex: [
+              ["I'll grab the phone, it might be important.", "Vou atender o telefone, pode ser importante."],
+              ["Grab the phone before it goes to voicemail.", "Pegue o telefone antes que vá para a caixa postal."],
+              ["He grabbed his phone to call for help.", "Ele pegou o telefone para pedir ajuda."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"📞",sentence:"Can you grab the phone? I'm busy",words:["Can","you","grab","the","phone","I'm","busy"]},
+          {emoji:"🔔",sentence:"He grabbed the phone as it rang",words:["He","grabbed","the","phone","as","it","rang"]},
+          {emoji:"📱",sentence:"She grabbed her phone to check messages",words:["She","grabbed","her","phone","to","check","messages"]},
+          {emoji:"🚨",sentence:"I'll grab the phone, it might be important",words:["I'll","grab","the","phone","it","might","be","important"]},
+          {emoji:" voicemail",sentence:"Grab the phone before it goes to voicemail",words:["Grab","the","phone","before","it","goes","to","voicemail"]},
+          {emoji:"🆘",sentence:"He grabbed his phone to call for help",words:["He","grabbed","his","phone","to","call","for","help"]}
+        ]
+      },
+      distract: {
+        title: " distraction Grab Attention Away",
+        pt: "Desviar a atenção — tirar o foco de alguém de algo.",
+        sections: [
+          {
+            h: "What does 'Grab Someone's Attention Away' mean?",
+            t: "To 'grab someone's attention away' means to distract them or pull their focus from something else.",
+            ex: [
+              ["The music grabbed everyone’s attention away from the speech.", "A música desviou a atenção de todos do discurso."],
+              ["A sudden noise grabbed my attention away from the book.", "Um barulho repentino desviou minha atenção do livro."],
+              ["He tried to grab her attention away from her phone.", "Ele tentou desviar a atenção dela do telefone."]
+            ]
+          },
+          {
+            h: "Why use 'Grab Someone's Attention Away'?",
+            t: "It clearly indicates a shift in focus. 'Grab' emphasizes the forceful or sudden nature of the distraction.",
+            ex: [
+              ["The bright lights grabbed my attention away from the road.", "As luzes brilhantes desviaram minha atenção da estrada."],
+              ["She grabbed his attention away from the TV.", "Ela desviou a atenção dele da TV."],
+              ["Don't let distractions grab your attention away.", "Não deixe as distrações desviarem sua atenção."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:" distraction",sentence:"The music grabbed everyone’s attention away from the speech",words:["The","music","grabbed","everyone’s","attention","away","from","the","speech"]},
+          {emoji:"🔊",sentence:"A sudden noise grabbed my attention away from the book",words:["A","sudden","noise","grabbed","my","attention","away","from","the","book"]},
+          {emoji:"📱",sentence:"He tried to grab her attention away from her phone",words:["He","tried","to","grab","her","attention","away","from","her","phone"]},
+          {emoji:"💡",sentence:"The bright lights grabbed my attention away from the road",words:["The","bright","lights","grabbed","my","attention","away","from","the","road"]},
+          {emoji:"📺",sentence:"She grabbed his attention away from the TV",words:["She","grabbed","his","attention","away","from","the","TV"]},
+          {emoji:"🚫",sentence:"Don't let distractions grab your attention away",words:["Don't","let","distractions","grab","your","attention","away"]}
+        ]
+      },
+      togo: {
+        title: "🥡 Grab to Go",
+        pt: "Pegar para levar — comida ou bebida para consumir fora do local.",
+        sections: [
+          {
+            h: "What does 'Grab Something to Go' mean?",
+            t: "To 'grab something to go' means to take food or drink with you, usually from a restaurant or cafe.",
+            ex: [
+              ["I grabbed a coffee to go.", "Peguei um café para levar."],
+              ["Let's grab some sandwiches to go.", "Vamos pegar alguns sanduíches para levar."],
+              ["She grabbed a salad to go for lunch.", "Ela pegou uma salada para levar para o almoço."]
+            ]
+          },
+          {
+            h: "Why use 'Grab Something to Go'?",
+            t: "It's a common, convenient phrase for ordering takeout. 'Grab' emphasizes the quickness of getting the item.",
+            ex: [
+              ["Can you grab me a burger to go?", "Você pode pegar um hambúrguer para levar para mim?"],
+              ["We grabbed some drinks to go from the bar.", "Pegamos algumas bebidas para levar do bar."],
+              ["He grabbed a pastry to go this morning.", "Ele pegou um pastel para levar esta manhã."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"☕",sentence:"I grabbed a coffee to go",words:["I","grabbed","a","coffee","to","go"]},
+          {emoji:"🥪",sentence:"Let's grab some sandwiches to go",words:["Let's","grab","some","sandwiches","to","go"]},
+          {emoji:"🥗",sentence:"She grabbed a salad to go for lunch",words:["She","grabbed","a","salad","to","go","for","lunch"]},
+          {emoji:"🍔",sentence:"Can you grab me a burger to go",words:["Can","you","grab","me","a","burger","to","go"]},
+          {emoji:"🍹",sentence:"We grabbed some drinks to go from the bar",words:["We","grabbed","some","drinks","to","go","from","the","bar"]},
+          {emoji:"🥐",sentence:"He grabbed a pastry to go this morning",words:["He","grabbed","a","pastry","to","go","this","morning"]}
+        ]
+      },
+      screenshot: {
+        title: "📸 Grab a Screenshot",
+        pt: "Tirar um print — fazer uma captura de tela.",
+        sections: [
+          {
+            h: "What does 'Grab a Screenshot' mean?",
+            t: "To 'grab a screenshot' means to take a picture of your computer or phone screen. It's a quick way to capture visual information.",
+            ex: [
+              ["Let me grab a screenshot of that error message.", "Deixe-me tirar um print daquela mensagem de erro."],
+              ["Can you grab a screenshot of the website?", "Você pode tirar um print do site?"],
+              ["I grabbed a screenshot of the important document.", "Tirei um print do documento importante."]
+            ]
+          },
+          {
+            h: "Why use 'Grab a Screenshot'?",
+            t: "It implies a quick, effortless action to capture an image. 'Grab' highlights the speed and convenience of the function.",
+            ex: [
+              ["Grab a screenshot and send it to me.", "Tire um print e me envie."],
+              ["She grabbed a screenshot of the funny meme.", "Ela tirou um print do meme engraçado."],
+              ["He grabbed a screenshot of his high score.", "Ele tirou um print de sua pontuação alta."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"📸",sentence:"Let me grab a screenshot of that error message",words:["Let","me","grab","a","screenshot","of","that","error","message"]},
+          {emoji:"🌐",sentence:"Can you grab a screenshot of the website",words:["Can","you","grab","a","screenshot","of","the","website"]},
+          {emoji:"📄",sentence:"I grabbed a screenshot of the important document",words:["I","grabbed","a","screenshot","of","the","important","document"]},
+          {emoji:"📧",sentence:"Grab a screenshot and send it to me",words:["Grab","a","screenshot","and","send","it","to","me"]},
+          {emoji:"😂",sentence:"She grabbed a screenshot of the funny meme",words:["She","grabbed","a","screenshot","of","the","funny","meme"]},
+          {emoji:"🎮",sentence:"He grabbed a screenshot of his high score",words:["He","grabbed","a","screenshot","of","his","high","score"]}
+        ]
+      },
+      shower: {
+        title: "🚿 Grab a Shower",
+        pt: "Tomar um banho — tomar um banho rápido.",
+        sections: [
+          {
+            h: "What does 'Grab a Shower' mean?",
+            t: "To 'grab a shower' means to take a quick shower, often when you're in a hurry or fitting it into a busy schedule.",
+            ex: [
+              ["I need to grab a shower before work.", "Preciso tomar um banho antes do trabalho."],
+              ["She grabbed a quick shower after her run.", "Ela tomou um banho rápido depois da corrida."],
+              ["Can you grab a shower while I make breakfast?", "Você pode tomar um banho enquanto eu faço o café da manhã?"]
+            ]
+          },
+          {
+            h: "Why use 'Grab a Shower'?",
+            t: "It emphasizes the speed and efficiency of the action. It's a common, informal expression for fitting a shower into a busy day.",
+            ex: [
+              ["He grabbed a shower before heading out.", "Ele tomou um banho antes de sair."],
+              ["Let me just grab a shower, and I'll be ready.", "Deixe-me apenas tomar um banho, e estarei pronto."],
+              ["They grabbed a shower at the gym.", "Eles tomaram um banho na academia."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"🚿",sentence:"I need to grab a shower before work",words:["I","need","to","grab","a","shower","before","work"]},
+          {emoji:"🏃‍♀️",sentence:"She grabbed a quick shower after her run",words:["She","grabbed","a","quick","shower","after","her","run"]},
+          {emoji:"🍳",sentence:"Can you grab a shower while I make breakfast",words:["Can","you","grab","a","shower","while","I","make","breakfast"]},
+          {emoji:"🚪",sentence:"He grabbed a shower before heading out",words:["He","grabbed","a","shower","before","heading","out"]},
+          {emoji:"✅",sentence:"Let me just grab a shower, and I'll be ready",words:["Let","me","just","grab","a","shower","and","I'll","be","ready"]},
+          {emoji:"🏋️‍♂️",sentence:"They grabbed a shower at the gym",words:["They","grabbed","a","shower","at","the","gym"]}
+        ]
+      },
+      deal: {
+        title: "💸 Grab a Good Deal",
+        pt: "Aproveitar uma boa oferta — pegar um desconto vantajoso.",
+        sections: [
+          {
+            h: "What does 'Grab a Good Deal' mean?",
+            t: "To 'grab a good deal' means to take advantage of a special offer or discount. Common in business and shopping.",
+            ex: [
+              ["I grabbed a good deal on this laptop.", "Peguei uma boa oferta neste laptop."],
+              ["You should grab this deal before it ends.", "Você deveria aproveitar esta oferta antes de terminar."],
+              ["She grabbed a fantastic deal on the house.", "Ela conseguiu uma ótima oportunidade na casa."]
+            ]
+          },
+          {
+            h: "Why use 'Grab a Good Deal'?",
+            t: "It emphasizes taking quick advantage of an opportunity. 'Grab' suggests urgency and decisiveness in business.",
+            ex: [
+              ["Don't miss this, grab it!", "Não perca isso, aproveite!"],
+              ["He grabbed the job offer immediately.", "Ele aceitou a oferta de emprego imediatamente."],
+              ["We grabbed the opportunity while we could.", "Aproveitamos a oportunidade enquanto pudemos."]
+            ]
+          }
+        ],
+        practice: [
+          {emoji:"💸",sentence:"I grabbed a good deal on this laptop",words:["I","grabbed","a","good","deal","on","this","laptop"]},
+          {emoji:"🛍️",sentence:"You should grab this deal before it ends",words:["You","should","grab","this","deal","before","it","ends"]},
+          {emoji:"🏠",sentence:"She grabbed a fantastic deal on the house",words:["She","grabbed","a","fantastic","deal","on","the","house"]},
+          {emoji:"💰",sentence:"Don't miss this, grab it",words:["Don't","miss","this","grab","it"]},
+          {emoji:"💼",sentence:"He grabbed the job offer immediately",words:["He","grabbed","the","job","offer","immediately"]},
+          {emoji:"🎯",sentence:"We grabbed the opportunity while we could",words:["We","grabbed","the","opportunity","while","we","could"]}
+        ]
+      },
+      practice: {
+        title: "🎯 Practice: Match PT‑EN",
+        pt: "Combine a expressão em português com sua versão em inglês.",
+        isMatch: true,
+        pairs: [
+          ["Pegar um táxi para o aeroporto","Grab a taxi to the airport"],
+          ["Peguei um Uber para casa","I grabbed an Uber home"],
+          ["Vamos comer algo antes do filme","Let's grab a bite before the movie"],
+          ["Peguei um sanduíche para o almoço","I grabbed a sandwich for lunch"],
+          ["Preciso dormir um pouco antes do trabalho","I need to grab some sleep before work"],
+          ["Ela tirou uma soneca rápida","She grabbed a quick nap"],
+          ["Peguei um bom negócio neste laptop","I grabbed a good deal on this laptop"],
+          ["Você deveria aproveitar essa oferta","You should grab that deal"],
+          ["Posso te pegar por um minuto?","Can I grab you for a minute?"],
+          ["Ele segurou minha mão antes de atravessar","He grabbed my hand before crossing"],
+          ["Peguei um pão da prateleira","I grabbed a loaf of bread off the shelf"],
+          ["Ele assumiu o controle da reunião","He grabbed control of the meeting"],
+          ["Ela pegou o microfone e apresentou a banda","She grabbed the mic and introduced the band"],
+          ["Assuma o volante antes que a gente bata!","Grab the wheel before we crash!"],
+          ["Apenas peguei um suéter e saí","I just grabbed a sweater and left"],
+          ["Você deveria agarrar a chance de estudar","You should grab the chance to study"],
+          ["Ele sempre chama a atenção nas festas","He always grabs the spotlight at parties"],
+          ["Você pode atender o telefone?","Can you grab the phone?"],
+          ["A música desviou a atenção de todos","The music grabbed everyone’s attention away"],
+          ["Peguei um café para levar","I grabbed a coffee to go."],
+          ["Deixe-me tirar um print daquela mensagem","Let me grab a screenshot of that message"],
+          ["Preciso tomar um banho antes do trabalho","I need to grab a shower before work"]
+        ]
+      }
+    };
+
+    let activeKey = "transport";
+    let selectedPT = null;
+    let matchedCount = 0;
+
+    function renderTabs(){
+      const nav = document.getElementById("tabs");
+      nav.innerHTML = "";
+      Object.keys(data).forEach(key=>{
+        const btn=document.createElement("button");
+        btn.className="tab-btn"+(key===activeKey?" active":"");
+        btn.textContent=data[key].title;
+        btn.onclick=()=>{activeKey=key;renderContent();renderTabs();}
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderContent(){
+      const tab = data[activeKey];
+      const el = document.getElementById("content");
+      if(!tab){el.innerHTML="<p>No data.</p>";return;}
+
+      let html = `<div class="module">
+        <h2>${tab.title}</h2>
+        ${tab.pt?`<p class="module-context">📝 ${tab.pt}</p>`:""}`;
+
+      if(!tab.isMatch){
+        html += `<div class="module-body">`; // Start module-body for two-column layout
+        tab.sections.forEach(sec=>{
+          html += `
+            <section class="module-section">
+              <h3>${sec.h}</h3>
+              <p>${sec.t}</p>
+              ${sec.ex ? sec.ex.map(([en,pt]) => `
+                <div class="example">
+                  <div class="en">
+                    ${en}
+                    <button class="speak-btn" onclick="speakText('${en.replace(/'/g,"\\'")}')">🔊</button>
+                  </div>
+                  <div class="pt">${pt}</div>
+                </div>
+              `).join("") : ""}
+            </section>`;
+        });
+        html += `</div>`; // Close module-body
+        html += `</div>`; // Close module
+        el.innerHTML = html;
+        return;
+      }
+
+      // Matching tab rendering logic
+      matchedCount = 0; // Reset matched count when tab is opened
+      html += `
+        <div class="section-divider practice">How it Works</div>
+        <p>Click one sentence in <b>Portuguese</b> (left) and then its matching sentence in <b>English</b> (right). Match all pairs!</p>
+        <div class="matching-grid" id="match-grid"></div>
+        <div id="match-feedback" class="match-feedback">Matched: 0 of ${tab.pairs.length}</div>
+      </div>`; // Close module
+      el.innerHTML = html;
+      renderMatchingGrid(); // Call the function to render the grid
+    }
+
+    function renderMatchingGrid(){
+      const tab = data[activeKey];
+      const grid = document.getElementById("match-grid");
+      const feedback = document.getElementById("match-feedback");
+      if(!grid) return;
+
+      // Build PT and EN arrays
+      const ptList = tab.pairs.map((p,i)=>({text:p[0],id:i}));
+      const enList = tab.pairs.map((p,i)=>({text:p[1],id:i}));
+      enList.sort(()=>Math.random()-0.5); // Shuffle English phrases
+
+      grid.innerHTML = `
+        <div class="match-col" id="pt-col"><div class="match-col-label">Portuguese</div></div>
+        <div class="match-col" id="en-col"><div class="match-col-label">English</div></div>
+      `;
+      const ptCol = document.getElementById("pt-col");
+      const enCol = document.getElementById("en-col");
+
+      ptList.forEach(item=>{
+        const div=document.createElement("div");
+        div.className="match-item";
+        div.textContent=item.text;
+        div.dataset.lang="pt";
+        div.dataset.id=item.id;
+        div.onclick=()=>selectMatch(div);
+        ptCol.appendChild(div);
+      });
+      enList.forEach(item=>{
+        const div=document.createElement("div");
+        div.className="match-item";
+        div.textContent=item.text;
+        div.dataset.lang="en";
+        div.dataset.id=item.id;
+        div.onclick=()=>selectMatch(div);
+        enCol.appendChild(div);
+      });
+      feedback.textContent = `Matched: 0 of ${tab.pairs.length}`;
+    }
+
+    function selectMatch(el){
+      const lang = el.dataset.lang;
+      const id = parseInt(el.dataset.id);
+      const tab = data[activeKey];
+      const feedback = document.getElementById("match-feedback");
+
+      if(lang==="pt"){
+        // Deselect previous PT if any
+        document.querySelectorAll(".match-item[data-lang='pt']").forEach(e=>e.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedPT = {id,el};
+        return;
+      }
+      // lang === "en"
+      if(!selectedPT) return;
+
+      const correct = (selectedPT.id === id);
+      if(correct){
+        el.classList.add("correct");
+        selectedPT.el.classList.add("correct");
+        el.onclick = null; // Disable further clicks
+        selectedPT.el.onclick = null;
+        matchedCount++;
+        feedback.textContent = `Matched: ${matchedCount} of ${tab.pairs.length}`;
+        if(matchedCount === tab.pairs.length){
+          feedback.textContent = "🎉 All matched! Amazing job!";
+        }
+      }else{
+        el.classList.add("wrong");
+        selectedPT.el.classList.add("wrong");
+        setTimeout(()=>{
+          el.classList.remove("wrong");
+          selectedPT.el.classList.remove("wrong");
+        },500);
+      }
+      document.querySelectorAll(".match-item[data-lang='pt']").forEach(e=>e.classList.remove("selected"));
+      selectedPT = null;
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        speechSynthesis.cancel(); // Stop any current speech
+        speechSynthesis.speak(utterance);
+      } else {
+        alert("Text-to-speech not supported in this browser.");
+      }
+    }
+
+    // Initial render
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
